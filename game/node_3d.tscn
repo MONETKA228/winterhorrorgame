@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://sn0ax5doi4be"]
+
+[ext_resource type="PackedScene" uid="uid://bppox6eud7mmy" path="res://hero.glb" id="1_a202f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_noarx"]
+size = Vector3(200, 0.01, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ss7y4"]
+albedo_color = Color(0.9296875, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a0tk4"]
+size = Vector3(200, 0.01, 200)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r3fl7"]
+size = Vector3(1.8588257, 9.0572815, 1.3475952)
+
+[sub_resource type="Environment" id="Environment_a202f"]
+fog_enabled = true
+fog_light_color = Color(0.55560666, 0.60784316, 0.60784316, 1)
+fog_light_energy = 0.84
+fog_density = 0.04
+fog_height = 348.16
+volumetric_fog_enabled = true
+volumetric_fog_albedo = Color(1, 0.9831228, 0.82653433, 1)
+
+[node name="Node3D" type="Node3D" unique_id=1847564353]
+
+[node name="Platform" type="StaticBody3D" parent="." unique_id=966262923]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform" unique_id=1862655891]
+mesh = SubResource("BoxMesh_noarx")
+surface_material_override/0 = SubResource("StandardMaterial3D_ss7y4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform" unique_id=2075481517]
+shape = SubResource("BoxShape3D_a0tk4")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1906060653]
+
+[node name="hero" parent="CharacterBody3D" unique_id=1698417599 instance=ExtResource("1_a202f")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1959553353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014801025, 4.0286407, -0.0049743652)
+shape = SubResource("BoxShape3D_r3fl7")
+
+[node name="CameraPivot" type="Node3D" parent="CharacterBody3D" unique_id=786230850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.7953415, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraPivot" unique_id=717905935]
+transform = Transform3D(1, 0, 0, 0, 0.96009684, 0.2796677, 0, -0.2796677, 0.96009684, 0, 2.622015, 6.5744047)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1139510059]
+environment = SubResource("Environment_a202f")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2115077868]
+transform = Transform3D(1, 0, 0, 0, 0.6875357, 0.72615063, 0, -0.72615063, 0.6875357, 0, 79.10763, 0)
+light_color = Color(0.9162791, 1, 0.9906977, 1)
